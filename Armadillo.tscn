@@ -212,3 +212,9 @@ scale = Vector2( 7.375, 7.375 )
 frames = SubResource( 25 )
 animation = "idle - look around"
 playing = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 6.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
