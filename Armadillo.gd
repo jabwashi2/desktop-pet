@@ -3,7 +3,7 @@ extends Node2D
 onready var timer: Timer = $Timer
 
 enum petStates {IDLE, IDLE_LOOK, FALL_ASLEEP, SLEEP, WALK, ROLL, BALL} # treat like a dictionary
-var petStatesList: Array = ["IDLE", "IDLE_LOOK", "FALL_ASLEEP", "SLEEP", "WALK", "ROLL", "BALL"]
+var enumIndices: Array = [0, 1, 2, 4, 5, 6]
 var currentState = petStates.IDLE
 var previousState
 onready var animatedNode = get_node("ArmadilloSprite")
@@ -15,12 +15,10 @@ func _ready():
 	timer.autostart = true
 	timer.one_shot = false
 	print(timer.wait_time)
-	#timer.timeout.connect(_on_Timer_timeout)
-	# player.connect("finished", self, "playNextAnim")
 	pass
 
 func _process(delta: float) -> void:
-	#currentTime += delta # updating currentTime variable
+	# currentTime += delta # updating currentTime variable
 	
 	match currentState:
 		petStates.IDLE:
@@ -29,6 +27,7 @@ func _process(delta: float) -> void:
 			animatedNode.play("idle - look around")
 		petStates.FALL_ASLEEP:
 			animatedNode.play("fall asleep")
+			
 		petStates.SLEEP:
 			animatedNode.play("sleeping")
 		petStates.WALK:
@@ -46,8 +45,6 @@ func playNextAnim():
 func _on_Timer_timeout():
 	print("timed out!")
 	previousState = currentState # save currentState as previousState
-	var newState = petStates.values().pick_random()
-	# currentState = petStates.find_key(newState)
+	var newState = enumIndices.pick_random()
 	currentState = newState
 	print(currentState)
-	#		var newState = petStatesList.find(petStatesList[randi() % petStates.size()])
